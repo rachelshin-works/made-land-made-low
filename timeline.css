@@ -1,0 +1,843 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-width: 680px;
+  background: #000;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+header {
+  height: 102px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 19px 3.125% 0 23px;
+  gap: 16px;
+}
+h1, h2, h3 { margin: 0; }
+h1 { font-size: 36px; letter-spacing: -1.08px; }
+h1 a { color: inherit; text-decoration: none; }
+h1 a:focus-visible, h1 a:hover { text-decoration: underline; }
+.timeline-nav {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(32px, 6.25vw, 90px);
+  font: bold italic 16px "Libertinus Serif", Georgia, serif;
+  letter-spacing: -.48px;
+}
+.timeline-nav a { color: inherit; text-decoration: none; }
+.timeline-nav a:hover, .timeline-nav a:focus-visible { text-decoration: underline; }
+main {
+  display: grid;
+  grid-template-columns: 110fr 327fr 631fr 327fr;
+  margin-right: 3.125%;
+  min-height: 882px;
+  margin-bottom: 40px;
+}
+h2, h3 {
+  text-align: center;
+  font-size: 20px;
+  line-height: 24px;
+  letter-spacing: -.6px;
+}
+.years {
+  list-style: none;
+  margin: 55px 0 0;
+  padding: 0 0 0 37.27%;
+  display: grid;
+  grid-auto-rows: 80.8px;
+  font-weight: bold;
+  letter-spacing: -.48px;
+}
+.land, .buildings, .people {
+  position: relative;
+}
+.land::after, .buildings::after, .people::before, .people::after, .prisons::after {
+  position: absolute;
+  content: "";
+  width: 1px;
+  height: 882px;
+  top: 0;
+  left: 0;
+  background: url("./img/overview-divider.svg") no-repeat;
+  pointer-events: none;
+}
+.people::after { left: 100%; }
+.prisons { position: relative; }
+.prisons::after {
+  top: 31px;
+  height: 827px;
+  background-image: url("./img/overview-inner-divider.svg");
+}
+.bands { margin-top: 31px; }
+.buildings {
+  display: grid;
+  grid-template-columns: 310fr 321fr;
+  grid-template-rows: 24px 1fr;
+}
+.buildings > h2 { grid-column: 1 / -1; }
+.buildings .bands { margin-top: 187px; }
+.band {
+  height: var(--height);
+  background: var(--color);
+  color: #000;
+  font-weight: bold;
+  font-size: 20px;
+  letter-spacing: -.6px;
+  padding: 11px max(12px, calc(100% - 192px)) 0 14px;
+}
+.residential .band { padding: 8px 8px 0; }
+.prisons .band { padding-left: 13px; }
+.prisons .band:empty, .people .band:empty { padding: 0; }
+.people .band { padding-left: 19px; }
+.light-text { color: #fff; }
+
+.land button.band {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  border: 0;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.land button.band:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
+
+.land [data-land="pond"] { view-transition-name: collect-pond; }
+.land [data-land="five"] { view-transition-name: five-points; }
+.land [data-land="chinatown"] { view-transition-name: chinatown; }
+
+main[data-column="land"][data-expanded]:not([data-expanded=""]) {
+  grid-template-columns: 110fr 1039fr 164fr 82fr;
+}
+main[data-column="land"][data-expanded]:not([data-expanded=""]) .land button {
+  height: 26px;
+  padding-top: 2px;
+}
+main[data-column="land"][data-expanded]:not([data-expanded=""]) .land button[aria-expanded="true"] {
+  height: 778px;
+  padding-top: 11px;
+}
+main[data-column="land"][data-expanded]:not([data-expanded=""]) .land [data-land="chinatown"]:not([aria-expanded="true"]) {
+  height: 23px;
+}
+main[data-column="land"][data-expanded]:not([data-expanded=""]) .buildings h3,
+main[data-column="land"][data-expanded]:not([data-expanded=""]) :is(.buildings, .people) .band {
+  font-size: 0;
+  padding: 0;
+}
+main[data-column="land"][data-expanded]:not([data-expanded=""]) .buildings .bands { margin-top: 809px; }
+main[data-column="land"][data-expanded]:not([data-expanded=""]) .people .bands { margin-top: 809px; }
+main[data-column="land"][data-expanded]:not([data-expanded=""]) .buildings h3 { display: none; }
+main[data-column="land"][data-expanded]:not([data-expanded=""]) .residential .band { height: 24.5px; }
+main[data-column="land"][data-expanded]:not([data-expanded=""]) .prisons::after { top: 31px; }
+main[data-column="land"][data-expanded]:not([data-expanded=""]) .years li { display: none; }
+main[data-column="land"][data-expanded="pond"] .years li:nth-child(-n+2),
+main[data-column="land"][data-expanded="five"] .years li:is(:nth-child(2), :nth-child(4)),
+main[data-column="land"][data-expanded="chinatown"] .years li:is(:nth-child(5), :last-child) { display: block; }
+main[data-column="land"][data-expanded]:not([data-expanded=""]) .years { grid-auto-rows: 767px; }
+main[data-column="land"][data-expanded="five"] .years { margin-top: 73px; grid-auto-rows: 751px; }
+
+.land-detail {
+  position: absolute;
+  top: 100px;
+  left: 16px;
+  right: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 821fr) minmax(85px, 139fr);
+  gap: 17px;
+  pointer-events: none;
+}
+.land-detail[hidden] { display: none; }
+.land-detail p { margin: 0; font: 20px/21px "Libertinus Serif", Georgia, serif; }
+.land-detail p + p { margin-top: 1em; }
+.land-detail aside { font: 10px/11px Arial, sans-serif; }
+.land-detail a { color: inherit; pointer-events: auto; }
+.land-detail[data-detail="five"] { top: 125px; color: #000; }
+main[data-column="land"][data-expanded="five"] .land [data-land="five"] { color: #000; }
+::view-transition-group(*) { animation-duration: 420ms; animation-timing-function: cubic-bezier(.2,.75,.25,1); }
+
+/* The expanded Land bands and the compact columns share the same bottom edge. */
+main[data-column="land"][data-expanded="chinatown"] .land button[data-land="five"] { height: 23px; }
+.land-detail[data-detail="chinatown"] { top: 149px; color: #000; }
+main[data-column="land"][data-expanded="chinatown"] .years { margin-top: 73px; grid-auto-rows: 792px; }
+
+main[data-column="land"][data-expanded]:not([data-expanded=""]) :is(.buildings, .people) .bands {
+  height: 49px;
+  display: flex;
+  flex-direction: column;
+}
+main[data-column="land"][data-expanded]:not([data-expanded=""]) .bands .band:not(button) { min-height: 0; }
+main[data-column="land"][data-expanded]:not([data-expanded=""]) .prisons .band { height: auto; flex: var(--compact); }
+main[data-column="land"][data-expanded]:not([data-expanded=""]) .people .band { height: auto; flex: var(--compact); }
+.prisons .band:nth-child(1) { --compact: 21; }
+.prisons .band:nth-child(2) { --compact: 7; }
+.prisons .band:nth-child(3) { --compact: 14; }
+.prisons .band:nth-child(4) { --compact: 6; }
+.prisons .band:nth-child(5) { --compact: 1; }
+.people .band:nth-child(1) { --compact: 12; }
+.people .band:nth-child(2) { --compact: 7; }
+.people .band:nth-child(3) { --compact: 10; }
+.people .band:nth-child(4) { --compact: 13; }
+.people .band:nth-child(5) { --compact: 7; }
+
+.residential .bands { view-transition-name: residential-bands; }
+.prisons .bands { view-transition-name: prison-bands; }
+.people .bands { view-transition-name: people-bands; }
+.land-detail:not([hidden]) { view-transition-name: land-detail; }
+::view-transition-new(land-detail) {
+  animation: 220ms ease-out 160ms both reveal-land-detail;
+}
+::view-transition-old(land-detail) {
+  animation: 130ms ease-in both hide-land-detail;
+}
+@keyframes reveal-land-detail { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hide-land-detail { to { opacity: 0; } }
+
+
+:is(.residential, .prisons, .people) { position: relative; }
+button.band {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+button.band:focus-visible { outline: 2px solid white; outline-offset: -3px; }
+main[data-column="residential"] { grid-template-columns: 110fr 82fr 1121fr 82fr; }
+main[data-column="residential"] .buildings { grid-template-columns: 1039fr 82fr; }
+main[data-column="prisons"] { grid-template-columns: 110fr 82fr 1121fr 82fr; }
+main[data-column="prisons"] .buildings { grid-template-columns: 82fr 1039fr; }
+main[data-column="people"] { grid-template-columns: 110fr 82fr 164fr 1039fr; }
+main[data-column="people"] .buildings { grid-template-columns: 1fr 1fr; }
+
+main:is([data-column="residential"],[data-column="prisons"],[data-column="people"]) .bands {
+  height: 49px;
+  margin-top: 809px;
+  display: flex;
+  flex-direction: column;
+}
+main:is([data-column="residential"],[data-column="prisons"],[data-column="people"]) .band {
+  min-height: 0;
+  height: auto;
+  flex: 1;
+  padding: 0;
+  font-size: 0;
+}
+main[data-column="land"] :is(.buildings,.people) .band { min-height: 0; }
+main:is([data-column="residential"],[data-column="prisons"],[data-column="people"]) .land .bands {
+  margin-top: 809px;
+  height: 49px;
+}
+main:is([data-column="residential"],[data-column="prisons"],[data-column="people"]) .buildings .bands {
+  margin-top: 785px;
+}
+main[data-column="residential"] .residential .bands,
+main[data-column="prisons"] .prisons .bands {
+  height: 658px;
+  margin-top: 176px;
+}
+main[data-column="people"] .people .bands {
+  height: 827px;
+  margin-top: 31px;
+}
+main[data-column="residential"] .residential button.band,
+main[data-column="prisons"] .prisons button.band,
+main[data-column="people"] .people button.band {
+  flex: 0 0 24px;
+}
+main:is([data-column="residential"],[data-column="prisons"],[data-column="people"]) button.band[aria-expanded="true"] {
+  flex-basis: var(--expanded-height);
+  padding: 12px 16px;
+  font-size: 20px;
+}
+.tab-detail {
+  top: var(--detail-top);
+  pointer-events: auto;
+  color: #000;
+  max-height: calc(var(--expanded-height, 560px) - 60px);
+  overflow-y: auto;
+}
+.residential:has(.light-text[aria-expanded="true"]) .tab-detail:not([hidden]),
+.prisons:has(.light-text[aria-expanded="true"]) .tab-detail:not([hidden]),
+.people:has(.light-text[aria-expanded="true"]) .tab-detail:not([hidden]) { color: #fff; }
+
+main:is([data-column="residential"],[data-column="prisons"],[data-column="people"]) .years li { display:none; }
+main:is([data-column="residential"],[data-column="prisons"]) .years { margin-top:224px; grid-auto-rows: 627px; }
+main[data-column="people"] .years { margin-top:55px; grid-auto-rows: 796px; }
+main:is([data-column="residential"],[data-column="prisons"],[data-column="people"]) .years li:is(:nth-child(3),:last-child) { display:block; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*) { animation-duration: 0ms; }
+}
+
+button.band { display: flex; align-items: flex-start; }
+.tab-detail p { font-weight: 400; }
+main[data-column="land"] :is(.buildings,.people) button.band { flex: var(--compact, 1); }
+
+/* Figma 73:1307 — fixed header type and full-height text inside each selected band. */
+body > header h1 {
+  font: 700 36px/normal Arial, sans-serif;
+  letter-spacing: -1.08px;
+}
+.land-detail {
+  pointer-events: auto;
+  min-height: 0;
+  max-height: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  align-content: start;
+  font-weight: 400;
+}
+.land-detail > div { min-width: 0; }
+.land-detail p { letter-spacing: normal; }
+main[data-column="residential"] .buildings > h2 {
+  width: calc(100% * 1039 / 1121);
+  justify-self: start;
+}
+main[data-column="residential"] .residential > h3 {
+  text-align: center;
+}
+main[data-column="prisons"] .buildings > h2 {
+  width: calc(100% * 1039 / 1121);
+  justify-self: end;
+}
+main[data-column="prisons"] .prisons > h3 {
+  text-align: center;
+}
+main[data-column="prisons"] .residential > h3 {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-31.27deg);
+  white-space: nowrap;
+}
+main[data-column="people"] .buildings > :is(.residential,.prisons) > h3 {
+  display: none;
+}
+
+/* Preserve the exact base-frame band heights even for the 19px end strips. */
+main:not([data-expanded]) button.band,
+main[data-expanded=""] button.band {
+  min-height: 0;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+main:not([data-expanded]) :is([data-land="prisonNew"],[data-land="people21"]),
+main[data-expanded=""] :is([data-land="prisonNew"],[data-land="people21"]) {
+  padding: 0;
+}
+main:not([data-expanded]) .people [data-land="people1965"],
+main[data-expanded=""] .people [data-land="people1965"] { color: #000; }
+
+/* Pin every compact stack to the shared 882px timeline baseline. */
+main:is([data-column="prisons"], [data-column="people"]) :is(.land, .residential, .prisons, .people) > .bands {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin-top: 0;
+}
+main:is([data-column="prisons"], [data-column="people"]) :is(.land, .people) {
+  height: 882px;
+}
+main:is([data-column="prisons"], [data-column="people"]) :is(.residential, .prisons) {
+  height: 858px;
+}
+
+.timeline-charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+  align-items: start;
+}
+.timeline-charts[data-tab="people1880"] > :first-child { grid-column: 1 / -1; }
+.timeline-chart { margin: 0; background: transparent; color: #111; padding: 0; min-width: 0; }
+.timeline-chart svg { display: block; width: 100%; height: auto; }
+.timeline-chart .title { font: 15px Arial, sans-serif; fill: #111; }
+.timeline-chart .axis text, .timeline-chart .muted { font: 11px Arial, sans-serif; fill: #666; }
+.timeline-chart .axis path, .timeline-chart .axis line, .timeline-chart .grid line { stroke: #ddd; }
+.timeline-chart .grid path { display: none; }
+.timeline-chart .label, .timeline-chart .legend text { font: 11px Arial, sans-serif; fill: #111; }
+.timeline-chart .note { font: 10px Arial, sans-serif; fill: #666; }
+.timeline-chart rect, .timeline-chart circle { transition: filter 150ms ease; }
+.chart-tooltip {
+  position: fixed; z-index: 30; pointer-events: none;
+  background: #111; color: #fff; padding: 6px 9px;
+  font: 12px/1.4 Arial, sans-serif; max-width: min(340px, 90vw);
+  animation: chart-tooltip-in 150ms ease-out;
+}
+@keyframes chart-tooltip-in { from { opacity: 0; transform: translateY(3px); } }
+@media (prefers-reduced-motion: reduce) {
+  .chart-tooltip { animation: none; }
+}
+
+.timeline-charts[data-tab="people21"] svg text {
+  fill: #fff !important;
+}
+
+.timeline-chart figcaption {
+  margin-top: 8px;
+  color: #111;
+  font: 700 12pt/1.4 Arial, sans-serif;
+  letter-spacing: -.03em;
+  text-align: center;
+}
+.timeline-charts[data-tab="people21"] figcaption { color: #fff; }
+.chart-sources {
+  position: relative;
+  align-self: stretch;
+  min-height: 100%;
+}
+.land-detail .chart-sources p {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin: 0;
+  font: 10px/1.35 Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.title-horizontal { display: flex; align-items: center; gap: 10.82px; width: 443.554px; height: 30.72px; }
+.title-horizontal img { display: block; flex: none; }
+
+body > header h1 { width: 610px; height: 42.25px; }
+.title-horizontal { transform: scale(1.375); transform-origin: top left; }
+@media (max-width: 700px) {
+  body { min-width: 0; overflow-x: hidden; }
+  header { height: 64px; padding: 14px 12px 0; }
+  body > header h1 { width: 333px; height: 24px; }
+  .title-horizontal { transform: scale(.75); }
+  main { width: 700px; margin-right: 0; margin-bottom: 16px; zoom: var(--mobile-scale); }
+  .band { font-size: 15px; line-height: 17px; padding-left: 6px; padding-right: 5px; overflow-wrap: anywhere; }
+  .people .band, .prisons .band { padding-left: 6px; }
+  .land-detail { font-size: 20px; }
+  .timeline-chart-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .title-horizontal { transform: scale(min(.75, calc(var(--mobile-scale) * 1.346))); }
+}
+@media (max-width: 700px) {
+  main, main > *, .buildings > *, .bands { min-width: 0; }
+  main { grid-template-columns: minmax(0,110fr) minmax(0,327fr) minmax(0,631fr) minmax(0,327fr); }
+  main[data-column="land"][data-expanded]:not([data-expanded=""]) { grid-template-columns: minmax(0,110fr) minmax(0,1039fr) minmax(0,164fr) minmax(0,82fr); }
+  main:is([data-column="residential"],[data-column="prisons"]) { grid-template-columns: minmax(0,110fr) minmax(0,82fr) minmax(0,1121fr) minmax(0,82fr); }
+  main[data-column="people"] { grid-template-columns: minmax(0,110fr) minmax(0,82fr) minmax(0,164fr) minmax(0,1039fr); }
+  main[data-column="residential"] .buildings { grid-template-columns: minmax(0,1039fr) minmax(0,82fr); }
+  main[data-column="prisons"] .buildings { grid-template-columns: minmax(0,82fr) minmax(0,1039fr); }
+  main[data-column="people"] .buildings { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  main:is([data-column="residential"],[data-column="prisons"],[data-column="people"]) button.band[aria-expanded="true"] { font-size: 17px; line-height: 19px; }
+  .land-detail { left: 10px; right: 10px; gap: 12px; grid-template-columns: minmax(0,1fr); max-height: none; }
+  .land-detail p { font-size: 17px; line-height: 19px; }
+  .land-detail aside { font-size: 11px; line-height: 13px; }
+  .timeline-charts { grid-template-columns: minmax(0,1fr); }
+  .timeline-charts > * { grid-column: 1; }
+}
+@media (max-width: 700px) {
+  h2, h3 { font-size: 12px; line-height: 15px; letter-spacing: -.36px; overflow-wrap: anywhere; }
+  .people::after { left: calc(100% - 1px); }
+}
+@media (max-width: 700px) {
+  html, body { width: 100%; overflow-x: clip; }
+  header { height: 64px; }
+  body > header h1 { max-width: calc(100vw - 24px); }
+  main { width: 100%; height: calc(100dvh - 64px); min-height: 0; margin: 0; zoom: 1; }
+  main .land, main .people, main .buildings { height: 100% !important; min-height: 0; }
+  main .residential, main .prisons { height: 100% !important; min-height: 0; }
+  main .buildings { grid-template-rows: 20px minmax(0,1fr); }
+  main :is(h2,h3) { font-size: 9px; line-height: 12px; letter-spacing: -.25px; }
+  main .bands { position: absolute !important; top: 32px; bottom: 0 !important; left: 0; right: 0; height: auto !important; margin-top: 0 !important; display: flex; flex-direction: column; }
+  main .buildings .bands { top: 20%; }
+  main .bands .band { height: calc(var(--height) * var(--mobile-unit)) !important; min-height: 0; flex: 0 0 auto; font-size: 8px; line-height: 9px; padding: 4px 3px 0 !important; letter-spacing: -.2px; }
+  main[data-expanded]:not([data-expanded=""]) .bands { top: auto; height: 36px !important; }
+  main[data-expanded]:not([data-expanded=""]) .bands .band { flex: var(--compact,1) 1 0; height: auto !important; font-size: 0; padding: 0 !important; }
+  main[data-column="land"][data-expanded]:not([data-expanded=""]) .land .bands,
+  main[data-column="people"] .people .bands { top: 32px; height: auto !important; }
+  main[data-column="residential"] .residential .bands,
+  main[data-column="prisons"] .prisons .bands { top: 20%; height: auto !important; }
+  main[data-expanded]:not([data-expanded=""]) .bands:has([aria-expanded="true"]) .band { flex: 0 0 14px; }
+  main[data-expanded]:not([data-expanded=""]) .bands .band[aria-expanded="true"] { flex: 1 1 0; font-size: 11px; line-height: 12px; padding: 7px 7px !important; }
+  main .land-detail p { font-size: 12px; line-height: 13px; }
+  main .land-detail { left: 7px; right: 7px; }
+  main .land-detail aside { font-size: 8px; line-height: 9px; }
+  main .years { height: calc(100% - 40px); margin-top: 32px !important; display: flex; flex-direction: column; justify-content: space-between; font-size: 8px; padding-left: 1px; }
+  main .land::after, main .buildings::after, main .people::before, main .people::after { height: 100%; }
+  main .prisons::after { height: calc(100% - 20px); top: 20px; }
+  .timeline-charts { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 700px) {
+  main .people > h2 { font-size: 7px; letter-spacing: -.3px; overflow-wrap: normal; }
+}
+@media (max-width: 700px) {
+  main { height: calc(100dvh - 88px); margin-bottom: 24px; }
+  main :is(.land, .buildings, .people) > h2 { font-size: 7px; line-height: 12px; letter-spacing: -.3px; overflow-wrap: normal; }
+}
+@media (max-width: 700px) {
+  main { width: calc(100% - 24px); margin-left: 12px; margin-right: 12px; }
+}
+@media (max-width: 700px) {
+  main:not([data-expanded]) .bands .band,
+  main[data-expanded=""] .bands .band {
+    height: auto !important;
+    flex: var(--mobile-weight, 1) 1 0;
+    overflow: hidden;
+  }
+  main:not([data-expanded]) .residential .bands::after,
+  main[data-expanded=""] .residential .bands::after {
+    content: "";
+    flex: 617 1 0;
+  }
+  main { overflow: clip; }
+}
+/* Figma 38:157: two circle comparisons above the silhouette chart. */
+.timeline-charts[data-tab="people1880"] { grid-template-columns: minmax(0,660fr) minmax(0,320fr); gap: 12px 20px; }
+.timeline-charts[data-tab="people1880"] > :first-child { grid-column: auto; }
+.timeline-charts[data-tab="people1880"] > :last-child { grid-column: 1 / -1; }
+.timeline-charts[data-tab="people1880"] svg { font-family: Arial, sans-serif; font-weight: bold; letter-spacing: -.03em; }
+.timeline-charts[data-tab="people1880"] svg .title { font: bold 15px Arial, sans-serif; fill: #111; }
+.timeline-charts[data-tab="people1880"] svg :is(.label,.ward-name,.origin-name,.year-name) { font: bold 11px Arial, sans-serif; fill: #111; }
+.timeline-charts[data-tab="people1880"] svg .area-name { font: bold 15px Arial, sans-serif; fill: #111; }
+.timeline-charts[data-tab="people1880"] svg .county-name { font: bold 11px Arial, sans-serif; fill: #111; }
+@media (max-width:700px) {
+  .timeline-charts[data-tab="people1880"] { grid-template-columns: minmax(0,1fr); }
+  .timeline-charts[data-tab="people1880"] > * { grid-column: 1; }
+  .timeline-charts[data-tab="people1880"] > :nth-child(2) { width: min(100%,320px); justify-self: center; }
+}
+.timeline-charts[data-tab="people1880"] svg text { letter-spacing: -.03em; }
+
+html:has(main [data-land]) { overflow-anchor: none; }
+/* Keep the year labels within the timeline instead of creating a second 796px grid row. */
+@media (min-width: 701px) {
+  main { height: 882px; }
+  .years {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-self: start;
+    height: 827px;
+    min-height: 0;
+  }
+  .years li { flex: none; }
+  main[data-column="land"]:is([data-expanded="five"],[data-expanded="chinatown"]) .years { height: 809px; }
+  main:is([data-column="residential"],[data-column="prisons"]) .years { height: 658px; }
+}
+/* 1880–1910: opening paragraph beside the ward comparison, then silhouettes and closing text. */
+.land-detail[data-detail="people1880"] > div {
+  display: grid;
+  grid-template-columns: minmax(0,2fr) minmax(0,3fr);
+  gap: 6px 24px;
+  align-items: start;
+}
+.land-detail[data-detail="people1880"] :is(.timeline-charts,.synced-document-text) { display: contents; }
+.land-detail[data-detail="people1880"] .synced-document-text > p,
+.land-detail[data-detail="people1880"] > div > p { grid-column: 1 / -1; margin: 0; }
+.land-detail[data-detail="people1880"] .synced-document-text > p:first-of-type,
+.land-detail[data-detail="people1880"] > div > p:first-of-type { grid-column: 1; grid-row: 1; }
+.land-detail[data-detail="people1880"] [data-chart="03_chinese_by_ward_1880"] { grid-column: 2; grid-row: 1; width: 100%; justify-self: stretch; }
+.land-detail[data-detail="people1880"] [data-chart="04a_foreign_born_share_manhattan"] { grid-column: 1 / -1; grid-row: 2; width: 100%; justify-self: stretch; }
+@media (max-width:700px) {
+  .land-detail[data-detail="people1880"] > div { grid-template-columns: minmax(0,1fr); gap: 16px; }
+  .land-detail[data-detail="people1880"] [data-chart="03_chinese_by_ward_1880"] { grid-column: 1; grid-row: 2; }
+  .land-detail[data-detail="people1880"] [data-chart="04a_foreign_born_share_manhattan"] { grid-column: 1; grid-row: 3; }
+}
+.timeline-chart .chart-title {
+  margin: 8px 0 0;
+  font: bold 20px/1.15 Arial, sans-serif;
+  letter-spacing: -.03em;
+  text-align: center;
+}
+@media (min-width:701px) {
+  .land-detail[data-detail="people1880"] [data-chart="03_chinese_by_ward_1880"] { display: flex; flex-direction: column; }
+  .land-detail[data-detail="people1880"] [data-chart="03_chinese_by_ward_1880"] svg { flex: 1 1 0; height: 0; min-height: 0; }
+  .land-detail[data-detail="people1880"] [data-chart="03_chinese_by_ward_1880"] .chart-title { flex: none; }
+}
+@media (max-width:700px) {
+  .land-detail[data-detail="people1880"] [data-chart="03_chinese_by_ward_1880"] {
+    display: block;
+    min-height: 1px;
+    aspect-ratio: 660 / 330;
+  }
+}
+/* The Shift: opening text left, birthplace comparison right, remaining text below. */
+.land-detail[data-detail="people1850"] > div {
+  display: grid;
+  grid-template-columns: minmax(0,2fr) minmax(0,3fr);
+  gap: 16px 24px;
+  align-items: start;
+}
+.land-detail[data-detail="people1850"] :is(.timeline-charts,.synced-document-text) { display: contents; }
+.land-detail[data-detail="people1850"] .synced-document-text > p,
+.land-detail[data-detail="people1850"] > div > p { grid-column: 1 / -1; margin: 0; }
+.land-detail[data-detail="people1850"] .synced-document-text > p:first-of-type,
+.land-detail[data-detail="people1850"] > div > p:first-of-type { grid-column: 1; grid-row: 1; }
+.land-detail[data-detail="people1850"] [data-chart="02_birthplace_ward6_vs_manhattan"] { grid-column: 2; grid-row: 1; width: 100%; }
+@media (max-width:700px) {
+  .land-detail[data-detail="people1850"] > div { grid-template-columns: minmax(0,1fr); }
+  .land-detail[data-detail="people1850"] [data-chart="02_birthplace_ward6_vs_manhattan"] { grid-column: 1; grid-row: 2; min-height: 1px; aspect-ratio: 660 / 340; }
+}
+.land-detail[data-detail="people1850"] [data-chart="02_birthplace_ward6_vs_manhattan"] svg { overflow: visible; }
+@media (min-width:701px) {
+  .land-detail[data-detail="people1850"] [data-chart="02_birthplace_ward6_vs_manhattan"] { display: flex; flex-direction: column; }
+  .land-detail[data-detail="people1850"] [data-chart="02_birthplace_ward6_vs_manhattan"] svg { flex: 1 1 0; height: 0; min-height: 0; }
+  .land-detail[data-detail="people1850"] [data-chart="02_birthplace_ward6_vs_manhattan"] .chart-title { flex: none; }
+}
+@media (min-width:701px) {
+  .land-detail[data-detail="people1850"] > div {
+    grid-template-columns: minmax(0,43fr) minmax(0,57fr);
+    column-gap: 40px;
+  }
+}
+.land-detail[data-detail="people1850"] .synced-document-text > p:nth-child(3),
+.land-detail[data-detail="people1850"] > div > p:nth-of-type(3) { margin-top: -16px; }
+.timeline-charts[data-tab="people21"] { grid-template-columns: minmax(0,1fr); gap: 0; margin-bottom: 16px; }
+.timeline-charts[data-tab="people21"] [data-chart="09_population_comparison"] svg text { fill: #fff !important; }
+.timeline-charts:is([data-tab="res1855"],[data-tab="res1897"]) { grid-template-columns: minmax(0,1fr); margin-bottom: 20px; }
+.treemap-cell-label {
+  width: 100%; height: 100%; padding: 8px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+  color: #111; font: bold 20px/1.1 Arial, sans-serif; letter-spacing: -.03em;
+  overflow: hidden; overflow-wrap: anywhere;
+  text-shadow: 0 0 3px #fff, 0 0 3px #fff;
+}
+.treemap-share { white-space: nowrap; }
+.treemap-small-categories { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 8px; font: bold 20px/1.2 Arial, sans-serif; letter-spacing: -.03em; }
+.treemap-small-categories > span { display: inline-flex; align-items: center; gap: 6px; }
+.treemap-small-categories i { display: inline-block; width: 18px; height: 18px; background-color: #fff; background-size: 8px 8px; flex: none; }
+.land-detail[data-detail="res1855"] :is(.treemap-small-categories, .chart-title) { color: #fff; }
+@media (min-width:701px) {
+  .land-detail[data-detail="people1880"] > div { grid-template-columns: minmax(0,43fr) minmax(0,57fr); column-gap: 40px; }
+  .land-detail[data-detail="people1880"] [data-chart="03_chinese_by_ward_1880"] .chart-title { margin-top: 4px; }
+}
+
+/* Document photographs remain centered within the prose column, without cropping. */
+.synced-document-text .document-images {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin: 24px 0;
+  min-width: 0;
+}
+.document-images img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 65%;
+  max-height: 52vh;
+  object-fit: contain;
+}
+.document-images.image-pair img { max-width: calc(32.5% - 5.2px); }
+.land-detail .chart-sources a { color: inherit; text-underline-offset: 2px; }
+.image-source-title { font-weight: 700; }
+@media (max-width:700px) {
+  .synced-document-text .document-images { margin: 14px 0; flex-direction: column; gap: 10px; }
+  .document-images.image-pair img { max-width: 65%; }
+  .land-detail .chart-sources { min-height: 0; }
+  .land-detail .chart-sources p { position: static; margin-bottom: 12px; }
+}
+
+.document-images img.uniform-landscape { max-width: 100%; max-height: none; flex: none; }
+
+/* Compact editorial rhythm, with figure labels attached to each photograph. */
+.land-detail .synced-document-text > p {
+  text-align: left;
+  hyphens: manual;
+  text-wrap: pretty;
+}
+.land-detail .synced-document-text > p + p { margin-top: .65em; }
+.land-detail .synced-document-text .document-images {
+  margin: 12px 0;
+  align-items: flex-start;
+  gap: 12px;
+}
+.document-image-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: none;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+}
+.document-image-item img { max-width: 100% !important; }
+.document-image-caption {
+  display: block;
+  width: max-content;
+  margin: 0;
+  padding: 1px 7px 2px;
+  background: #000;
+  color: #fff;
+  font: 700 12pt/1.05 Arial, sans-serif;
+  letter-spacing: -.03em;
+  text-align: center;
+}
+.land-detail .timeline-charts { margin-bottom: 12px; }
+.land-detail[data-detail="people1850"] > div { row-gap: 10px; }
+.land-detail[data-detail="people1850"] .synced-document-text > p:nth-child(3) { margin-top: -10px; }
+.land-detail[data-detail="people1880"] > div { row-gap: 6px; }
+@media (max-width:700px) {
+  .land-detail .synced-document-text .document-images { margin: 10px 0; gap: 10px; align-items: center; }
+  .document-image-caption { font-size: 10px; padding: 1px 5px 2px; }
+  .land-detail .synced-document-text > p { text-align: start; }
+  .land-detail:is([data-detail="people1850"],[data-detail="people1880"]) > div { row-gap: 10px; }
+}
+
+.timeline-chart .document-image-caption { margin: 4px auto 0; }
+
+.land-detail .synced-document-text > p.people-section-heading {
+  border-top: 1px solid currentColor;
+  padding-top: 8px;
+  margin-top: 14px;
+  text-align: left;
+}
+.timeline-tab-close {
+  position: fixed;
+  z-index: 45;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: 400 28px/1 Arial, sans-serif;
+  cursor: pointer;
+}
+.timeline-tab-close[hidden] { display: none; }
+.timeline-tab-close:focus-visible { outline: 1px solid currentColor; outline-offset: -2px; }
+main .bands button.band[aria-expanded="true"] { padding-right: 36px !important; }
+@media (max-width:700px) {
+  .timeline-tab-close { width: 24px; height: 24px; font-size: 22px; }
+  main .bands button.band[aria-expanded="true"] { padding-right: 28px !important; }
+  .land-detail .synced-document-text > p.people-section-heading { padding-top: 6px; margin-top: 10px; }
+}
+
+/* 1880–1910: opening text, then two equally sized comparisons. */
+.land-detail[data-detail="people1880"] .synced-document-text > p:first-of-type,
+.land-detail[data-detail="people1880"] > div > p:first-of-type {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+@media (min-width:701px) {
+  .land-detail[data-detail="people1880"] > div {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    column-gap: 20px;
+    row-gap: 12px;
+  }
+  .land-detail[data-detail="people1880"] [data-chart="03_chinese_by_ward_1880"] {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .land-detail[data-detail="people1880"] [data-chart="04a_foreign_born_share_manhattan"] {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .land-detail[data-detail="people1880"] .timeline-chart {
+    display: flex;
+    flex-direction: column;
+    height: clamp(240px, 22vw, 320px);
+    margin: 0;
+  }
+  .land-detail[data-detail="people1880"] .timeline-chart svg {
+    flex: 1 1 0;
+    width: 100%;
+    height: 0;
+    min-height: 0;
+  }
+  .land-detail[data-detail="people1880"] .timeline-chart .chart-title { flex: none; }
+}
+
+/* Expanded Land: neighboring columns compress onto the same bottom baseline. */
+@media (min-width:701px) {
+  main[data-column="land"][data-expanded]:not([data-expanded=""]) .land > .bands {
+    position: absolute;
+    top: 55px;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: auto;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  main[data-column="land"][data-expanded]:not([data-expanded=""]) .land button.band {
+    flex: 0 0 26px;
+    min-height: 0;
+  }
+  main[data-column="land"][data-expanded]:not([data-expanded=""]) .land button[data-land="chinatown"] { flex-basis: 23px; }
+  main[data-column="land"][data-expanded]:not([data-expanded=""]) .land button.band[aria-expanded="true"] { flex: 1 1 0; }
+  main[data-column="land"][data-expanded]:not([data-expanded=""]) :is(.residential,.prisons,.people) > .bands {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 0;
+    height: 49px;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  main[data-column="land"][data-expanded]:not([data-expanded=""]) :is(.residential,.prisons,.people) button.band {
+    height: auto;
+    min-height: 0;
+    padding: 0 !important;
+    font-size: 0;
+    line-height: 0;
+  }
+  main[data-column="land"][data-expanded]:not([data-expanded=""]) .residential button.band:first-of-type { flex: 25; }
+  main[data-column="land"][data-expanded]:not([data-expanded=""]) .residential button.band:last-of-type { flex: 24; }
+}
+/* Each selected tab has its own dates, anchored to the colored band's boundaries. */
+main .years.selected-years {
+  position: relative;
+  align-self: stretch;
+  display: block;
+  height: 100% !important;
+  margin: 0 !important;
+  min-height: 0;
+  padding-top: 0;
+  font-size: 16px;
+  line-height: normal;
+}
+main .years.selected-years li {
+  position: absolute;
+  display: block !important;
+  height: 28px;
+  margin: 0;
+  white-space: nowrap;
+}
+@media (max-width:700px) {
+  main .years.selected-years { font-size: 8px; }
+  main .years.selected-years li { height: 12px; }
+}
+
+/* Hidden detail nodes sit between buttons: key compact proportions by tab, not child index. */
+.people .band[data-land="people17"] { --compact: 12; }
+.people .band[data-land="people1820"] { --compact: 7; }
+.people .band[data-land="people1850"] { --compact: 10; }
+.people .band[data-land="people1880"] { --compact: 13; }
+.people .band[data-land="people1965"] { --compact: 6; }
+.people .band[data-land="people21"] { --compact: 1; }
+.prisons .band[data-land="prison1838"] { --compact: 21; }
+.prisons .band[data-land="prison1902"] { --compact: 7; }
+.prisons .band[data-land="prison1941"] { --compact: 14; }
+.prisons .band[data-land="prison1983"] { --compact: 6; }
+.prisons .band[data-land="prisonNew"] { --compact: 1; }
+main[data-column="land"][data-expanded]:not([data-expanded=""]) :is(.prisons,.people) > .bands > button.band {
+  flex: var(--compact, 1) 1 0px;
+}
+main[data-expanded]:not([data-expanded=""]) .land button.band[aria-expanded="false"] {
+  font-size: 0 !important;
+  line-height: 0 !important;
+  padding: 0 !important;
+}
+
+.land button.band[data-land="five"] { color: #000; }
+/* Use the same equal subdivisions as the compact stacks beside Residential. */
+main[data-expanded]:not([data-expanded=""]) :is(.prisons,.people) > .bands:not(:has(> button[aria-expanded="true"])) > button.band {
+  flex: 1 1 0px;
+}

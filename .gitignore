@@ -1,0 +1,8 @@
+.DS_Store
+__pycache__/
+*.pyc
+
+# Over GitHub's 100 MB file limit. Kept locally.
+usa_00001.csv
+data/viele_1865.tif
+data/2509006_modified.tif

@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"neighborhood":"Chinatown","borough":"Manhattan","boroughCode":"1"},"geometry":{"type":"Polygon","coordinates":[[[-74.0005,40.7195],[-73.9988,40.7138],[-73.9955,40.7126],[-73.9912,40.7128],[-73.9896,40.7145],[-73.9904,40.7176],[-73.9951,40.7186],[-74.0005,40.7195]]]}}]}

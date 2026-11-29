@@ -1,0 +1,24 @@
+html { background: #000; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-entering="forward"], html[data-leaving="forward"] { --page-shift: -20px; }
+  html[data-entering="back"], html[data-leaving="back"] { --page-shift: 20px; }
+
+  html[data-leaving] body {
+    animation: page-out 220ms ease-in both;
+    pointer-events: none;
+  }
+
+  html[data-entering]:not([data-leaving]) body {
+    animation: page-in 380ms cubic-bezier(.2, .75, .25, 1) both;
+  }
+
+  @keyframes page-out {
+    to { opacity: 0; transform: translateX(var(--page-shift)); }
+  }
+
+  @keyframes page-in {
+    from { opacity: 0; transform: translateX(var(--page-shift)); }
+    to { opacity: 1; transform: none; }
+  }
+}

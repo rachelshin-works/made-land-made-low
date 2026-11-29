@@ -1,0 +1,882 @@
+<!doctype html>
+
+<html data-page="info" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Made land, Made Low</title>
+    <link href="./timeline.css?v=compact-ward" rel="stylesheet" />
+    <link href="./page-transition.css?v=slide" rel="stylesheet" />
+    <script src="./page-transition.js"></script>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="./charts.js"></script>
+    <script src="./land-cards.js?v=compact-ward" type="module"></script>
+    <script src="./timeline-mobile.js?v=baseline"></script>
+    <link rel="stylesheet" href="./edge-scrollbars.css?v=1" />
+    <script type="module" src="./edge-scrollbars.js?v=1"></script>
+  </head>
+  <body>
+    <header>
+      <h1>
+        <a
+          aria-label="Made land, Made Low — return to map"
+          data-page-link=""
+          href="./index.html"
+          ><span
+            class="title-horizontal"
+            role="img"
+            aria-label="made land, made low"
+            ><img src="./assets/title-horizontal-land.svg" alt="" /><img
+              src="./assets/title-horizontal-low.svg"
+              alt="" /></span
+        ></a>
+      </h1>
+    </header>
+    <main aria-label="Historical timeline">
+      <ol aria-label="Years" class="years">
+        <li>18C</li>
+        <li>1811</li>
+        <li>1838</li>
+        <li>1857</li>
+        <li>1894</li>
+        <li>1902</li>
+        <li>1941</li>
+        <li>1960</li>
+        <li>1974</li>
+        <li>1983</li>
+        <li>2026</li>
+      </ol>
+      <section class="land">
+        <h2>Land</h2>
+        <div class="bands">
+          <button
+            aria-expanded="false"
+            class="band light-text"
+            data-column="land"
+            data-land="pond"
+            style="--color: #ff7700; --height: 100px"
+            type="button"
+          >
+            Collect pond
+          </button>
+          <div class="land-detail" data-detail="pond" hidden="">
+            <div>
+              <p>
+                Lower Manhattan was once home to a freshwater pond that covered
+                48 acres and reached 60 feet at its deepest point. It was a
+                kettle pond, formed when a large block of ice broke off a
+                retreating glacier and was left behind. Fed by springs, the pond
+                drew water from a dozen surrounding hillsides and was so full of
+                fish that people could net them simply by wanding in. Dutch
+                settlers called it “kolch,” meaning a small body of water, and
+                after the English seized New Amsterdam in 1664 the name was
+                corrupted to “collect.”
+              </p>
+              <p>
+                In the 18th century the pond served as a picnic spot in summer
+                and a skating rink in winter, but tanneries, breweries,
+                ropewalks, and slaughterhouses soon began drawing on its water
+                and dumpling waste into it. Nicholas Bayard’s slaughterhouse on
+                Mulberry Street earned it the nickname “Slaughterhouse Street,”
+                while numerous tanneries lined the pond’s southeastern shore. In
+                1805, a forty-foot-wide canal was opened to drain the
+                contaminated water; it survives today as Canal Street. Bayard’s
+                Mount, a 110-foot hill near today’s Mott and Grand Streets, was
+                leveled between 1803 and 1811, and by 1813 the Collect was
+                virtually gone. The filling was poorly done, however, and within
+                ten years the ground began to sink. Because the spring water had
+                nowhere to go, the low-lying area also flooded from time to
+                time.
+              </p>
+            </div>
+            <aside>
+              Egbert L. Viele and Ferd. Mayer &amp; Co.,
+              <cite>Topographical map of the City of New York</cite>, Library of
+              Congress, g3804n.ct002003. Public domain.
+              <a
+                href="https://commons.wikimedia.org/w/index.php?curid=114743282"
+                >Map source</a
+              >
+            </aside>
+          </div>
+          <button
+            aria-expanded="false"
+            class="band light-text"
+            data-column="land"
+            data-land="five"
+            style="--color: #ffae67; --height: 185px"
+            type="button"
+          >
+            Five Points
+          </button>
+          <div class="land-detail" data-detail="five" hidden="">
+            <div>
+              <p>
+                A neighborhood called Paradise Square soon rose over the former
+                pond, but because of the area’s extremely high water table, it
+                began to sink in the 1820s. The neighborhood’s name came from
+                the shape of an intersection. Around 1809, Anthony Street was
+                extended east to meet Cross and Orange Streets, and the
+                surrounding area came to be known as Five Points. Immigration
+                peaked in the 1840s with Irish Catholics feeling the Great
+                Famine. Five Points became internationally notorious as a
+                disease-ridden, crime-infested slum, and it stayed that way for
+                more than 70 years.
+              </p>
+              <p>
+                Calvert Vaux, co-designer of Central Park, began planning
+                Mulberry Bend Park in the 1880s. In 1897, due in part to the
+                efforts of Jacob Riis, Mulberry Bend, the heart of Five Points,
+                was demolished and turned into Mulberry Bend Park. The park was
+                renamed Columbus Park in 1911. Over the 20th century, the former
+                Five points was gradually redeveloped with streets altered or
+                closed. Today the area is split between the Civic Center to the
+                west and south, home to major federal, state, and city
+                facilities, and Chinatown to the east and north.
+              </p>
+            </div>
+            <aside>
+              Egbert L. Viele and Ferd. Mayer &amp; Co.,
+              <cite>Topographical map of the City of New York</cite>, Library of
+              Congress, g3804n.ct002003. Public domain.
+              <a
+                href="https://commons.wikimedia.org/w/index.php?curid=114743282"
+                >Map source</a
+              >
+            </aside>
+          </div>
+          <button
+            aria-expanded="false"
+            class="band"
+            data-column="land"
+            data-land="chinatown"
+            style="--color: #ffe6d0; --height: 542px"
+            type="button"
+          >
+            Chinatown
+          </button>
+          <div class="land-detail" data-detail="chinatown" hidden="">
+            <div class="synced-document-text">
+              <p>
+                The first Chinese enclaves formed within Five Points, on Doyers
+                Street between Mott and Pell, and on Oliver Street just to the
+                south. The neighborhood was founded by immigrants from Toisan
+                (Taishan), Guangdong province, who settled around Mott, Pell,
+                and Doyers Streets in the 1970s. The name came first from the
+                press. In 1880, the New York Times applied the name “China Town”
+                to the small triangular area formed by Mott, Pell, and Doyers
+                Streets. Exactly when New York&#x27;s Chinese community itself
+                adopted the name “Chinatown” is hard to pin down, but it was
+                probably in the 1880s.
+              </p>
+              <p>
+                The neighborhood grew by adapting existing buildings to Chinese
+                uses and tastes. Beginning in the 1880s, a number of older
+                tenements were remodeled with Chinese ornament and design, and
+                the Chinese Consolidated Benevolent Association building at 16
+                Mott Street is considered the first genuinely Chinese building
+                in New York. After 1965, Chinatown’s boundaries expanded to
+                cover roughly 55 blocks.
+              </p>
+              <p>
+                Chinatown still has no legally defined boundary.
+                Administratively, it is part of Manhattan Community District 3
+                and is patrolled by the NYPD’s 5th Precinct. The closest thing
+                to an official boundary is a historic district designation from
+                2010. That year, the adjacent neighborhoods of Chinatown and
+                Little Italy were named a single National Register Historic
+                District, a fitting choice given that the line between them has
+                shifted since both communities developed in the 1870s. The
+                district includes Columbus Park, the site of the historic Five
+                Points.
+              </p>
+            </div>
+            <aside>
+              Egbert L. Viele and Ferd. Mayer &amp; Co.,
+              <cite>Topographical map of the City of New York</cite>, Library of
+              Congress, g3804n.ct002003. Public domain.
+              <a
+                href="https://commons.wikimedia.org/w/index.php?curid=114743282"
+                >Map source</a
+              >
+            </aside>
+          </div>
+        </div>
+      </section>
+      <section class="buildings">
+        <h2>Buildings</h2>
+        <section class="residential">
+          <h3>Residential</h3>
+          <div class="bands">
+            <button
+              aria-expanded="false"
+              class="band light-text"
+              data-column="residential"
+              data-land="res1855"
+              style="
+                --color: #9000ff;
+                --height: 105px;
+                --expanded-height: 634px;
+              "
+              type="button"
+            >
+              1855 fire inspection
+            </button>
+            <button
+              aria-expanded="false"
+              class="band"
+              data-column="residential"
+              data-land="res1897"
+              style="
+                --color: #d9a8ff;
+                --height: 105px;
+                --expanded-height: 634px;
+              "
+              type="button"
+            >
+              1897 fire inspection
+            </button>
+            <div
+              class="land-detail tab-detail"
+              data-detail="res1855"
+              hidden=""
+              style="--detail-top: 267px"
+            >
+              <div>
+                <p>
+                  The most notorious building in the neighborhood was the Old
+                  Brewery. Built in 1792 as Coulthard’s Brewery, it was
+                  converted into a tenement during the Panic of 1837, and its
+                  low rents attracted the poorest immigrants. A census of the
+                  building taken in 1850 counted 221 people living in 35
+                  apartments, an average of 6.3 people per apartment. Its former
+                  machinery cellars had been divided into 20 rooms, with about
+                  75 more rooms above ground. In 1852 the Ladies of the Five
+                  Points Mission bought the building, emptied it, and demolished
+                  it in December 1852.
+                </p>
+                <p>
+                  The houses around it appear building by building in William
+                  Perris’s fire insurance atlas of 1857, the first systematic
+                  inspection of such buildings came a decade later. In May 1864,
+                  the Council of Hygiene and Public Health of the Citizens’
+                  Association launched a street-by-street sanitary survey of the
+                  city, and the findings of its 31 medical inspectors were
+                  published in 1865, district by district, with floor plans of
+                  cellars and “fever-nests,” including one in the Sixth Ward.
+                  The report fed directly into the first Tenement House Act of
+                  1867, which defined a tenement as any rented dwelling housing
+                  more than three independent families and required fire escapes
+                  and a window in every room.
+                </p>
+              </div>
+              <aside>
+                Egbert L. Viele and Ferd. Mayer &amp; Co. Topographical map of
+                the City of New York. Library of Congress, g3804n.ct002003.
+                Public domain.
+              </aside>
+            </div>
+            <div
+              class="land-detail tab-detail"
+              data-detail="res1897"
+              hidden=""
+              style="--detail-top: 291px"
+            >
+              <div>
+                <p>
+                  Because the 1867 law was poorly enforced, the Tenement House
+                  Act of 1879, known as the “Old Law,” required every room to
+                  have a window facing fresh air and light. Builders answered
+                  with the “dumbbell” tenement, whose narrow air shafts
+                  satisfied the law on a standard 25-by-100-foot lot; it became
+                  the prevailing type of house built in New York from 1879 until
+                  1901, and tenants soon used the shafts for garbage.
+                </p>
+                <p>
+                  The atlas of 1894 shows how far the rebuilding had gone.
+                  Entirely wooden buildings had fallen from 25 to about 6
+                  percent of colored footprints, while fireproof construction
+                  had doubled to 26 percent and brick had risen to 62 percent.
+                  The number of footprints in the ward fell from 1,930 to 1,336,
+                  as small lots were merged under larger buildings.
+                </p>
+                <p>
+                  In Chinatown, the neighborhood grew by adapting existing
+                  buildings to Chinese uses and tastes. Beginning in the 1880s,
+                  a number of older tenements were remodeled with Chinese
+                  ornament and design, and the Chinese Consolidated Benevolent
+                  Association building at 16 Mott Street is considered one of
+                  the first genuinely Chinese buildings in New York.
+                </p>
+                <p>
+                  After the Tenement House Exhibition of 1899 and the report of
+                  the State Tenement House Commission of 1900, the Tenement
+                  House Act of 1901, the “New Law,” banned the dumbbell, set
+                  minimum sizes for courtyards, and required one indoor toilet
+                  for every two families. Most importantly, it created the
+                  city’s Tenement House Department to enforce these standards.
+                  Between 1902 and 1914, the department inspected and
+                  photographed tenements across the city for health, safety,
+                  sanitation, and architectural violations, producing the first
+                  building-by-building record of how these neighborhoods
+                  actually lived.
+                </p>
+              </div>
+              <aside>
+                Egbert L. Viele and Ferd. Mayer &amp; Co. Topographical map of
+                the City of New York. Library of Congress, g3804n.ct002003.
+                Public domain.
+              </aside>
+            </div>
+          </div>
+        </section>
+        <section class="prisons">
+          <h3>Prisons</h3>
+          <div class="bands">
+            <button
+              aria-expanded="false"
+              aria-label="New York City Halls of Justice and House of Detention (1838–1902)"
+              class="band"
+              data-collapsed-label="Halls of Justice and House of Detention"
+              data-column="prisons"
+              data-land="prison1838"
+              data-title="New York City Halls of Justice and House of Detention (1838–1902)"
+              style="
+                --color: #d5fffb;
+                --height: 270px;
+                --expanded-height: 562px;
+              "
+              type="button"
+            >
+              Halls of Justice and House of Detention
+            </button>
+            <button
+              aria-expanded="false"
+              aria-label="City Prison (1902–1941)"
+              class="band"
+              data-collapsed-label="City Prison"
+              data-column="prisons"
+              data-land="prison1902"
+              data-title="City Prison (1902–1941)"
+              style="--color: #5eefe1; --height: 89px; --expanded-height: 562px"
+              type="button"
+            >
+              City Prison
+            </button>
+            <button
+              aria-expanded="false"
+              aria-label="Manhattan House of Detention (1941–2023)"
+              class="band"
+              data-collapsed-label="Manhattan House of Detention"
+              data-column="prisons"
+              data-land="prison1941"
+              data-title="Manhattan House of Detention (1941–2023)"
+              style="
+                --color: #00cfba;
+                --height: 190px;
+                --expanded-height: 562px;
+              "
+              type="button"
+            >
+              Manhattan House of Detention
+            </button>
+            <button
+              aria-expanded="false"
+              aria-label="Manhattan Detention Complex North Tower (1990–2023)"
+              class="band light-text"
+              data-collapsed-label="Manhattan Detention Complex"
+              data-column="prisons"
+              data-land="prison1983"
+              data-title="Manhattan Detention Complex North Tower (1990–2023)"
+              style="--color: #008679; --height: 79px; --expanded-height: 562px"
+              type="button"
+            >
+              Manhattan Detention Complex
+            </button>
+            <button
+              aria-expanded="false"
+              aria-label="New Chinatown Jail complex"
+              class="band light-text"
+              data-collapsed-label=""
+              data-column="prisons"
+              data-land="prisonNew"
+              data-title="New Chinatown Jail complex"
+              style="--color: #004c48; --height: 19px; --expanded-height: 562px"
+              type="button"
+            ></button>
+            <div
+              class="land-detail tab-detail"
+              data-detail="prison1838"
+              hidden=""
+              style="--detail-top: 267px"
+            >
+              <div>
+                <p>
+                  The swamp, mosquito-ridden conditions left by the 1811 infill
+                  were judged suitable for a jail, nicknamed “The Tombs,” built
+                  on Centre Street in 1838 on the former pond site. The building
+                  rested on a huge platform of hemlock logs, an attempt to give
+                  it secure foundations. It replaced the colonial-era Bridewell
+                  Prison in City Hall Park, built in 1735, and reused granite
+                  from the demolished Bridewell to save money. John Haviland
+                  based the design on an engraving of an ancient Egyptian
+                  mausoleum, which gave the jail its nickname. Formally titled
+                  the Halls of Justice and House of Detention, it housed the
+                  city’s courts, police, and detention facilities. Charles
+                  Dickens wrote about it in ‘American Notes.’ The jail was known
+                  for corruption, scandals, and escapes, and by 1850 many were
+                  calling for its destruction. An annex with 144 additional
+                  cells was completed in 1884.
+                </p>
+              </div>
+              <aside>
+                Egbert L. Viele and Ferd. Mayer &amp; Co. Topographical map of
+                the City of New York. Library of Congress, g3804n.ct002003.
+                Public domain.
+              </aside>
+            </div>
+            <div
+              class="land-detail tab-detail"
+              data-detail="prison1902"
+              hidden=""
+              style="--detail-top: 291px"
+            >
+              <div>
+                <p>
+                  In 1902, the 1838 building was replaced by a $1 million City
+                  Prison with an eight-story Châteauesque facade and conical
+                  towers along Ventre Street, on a block bounded by Centre,
+                  White, Elm (now Lafayette), and Leonard Streets. A “Bridge of
+                  Sighs” connected the prison to the 1894 Manhattan Criminal
+                  Courts building. The second Tombs was the city’s largest and
+                  busiest detention facility, with a main building and two
+                  annexes.
+                </p>
+              </div>
+              <aside>
+                Egbert L. Viele and Ferd. Mayer &amp; Co. Topographical map of
+                the City of New York. Library of Congress, g3804n.ct002003.
+                Public domain.
+              </aside>
+            </div>
+            <div
+              class="land-detail tab-detail"
+              data-detail="prison1941"
+              hidden=""
+              style="--detail-top: 315px"
+            >
+              <div>
+                <p>
+                  The 1902 building was replaced by City Prison Manhattan on
+                  November 8, 1941. Officially named the Manhattan House of
+                  Detention for Me, the high-rise across Centre Street was still
+                  popularly called the Tombs. By 1969, it ranked as the worst of
+                  the city’s jails in both overall conditions and overcrowding.
+                  After a riot in 1974, the jail was closed indefinitely when a
+                  judge ruled that its conditions violated inmates’
+                  constitutional rights. The closure was ordered by Federal
+                  Judge Morris E. Lasker. The remaining 400 inmates were shipped
+                  to Rikers Island, where conditions were not much better.
+                </p>
+              </div>
+              <aside>
+                Egbert L. Viele and Ferd. Mayer &amp; Co. Topographical map of
+                the City of New York. Library of Congress, g3804n.ct002003.
+                Public domain.
+              </aside>
+            </div>
+            <div
+              class="land-detail tab-detail"
+              data-detail="prison1983"
+              hidden=""
+              style="--detail-top: 339px"
+            >
+              <div>
+                <p>
+                  The Manhattan Detention Complex later took shape from two
+                  buildings: the South Tower, the former Manhattan House of
+                  Detention remodeled and reopened in 1983, and a North Tower
+                  across White Street, completed in 1990. The South Tower
+                  reopened after a $42 million renovation. The North Tower was
+                  designed by Urbahn Associates, and despite the official name
+                  and its status as the fourth incarnation of the jail, the
+                  “Tombs” nickname stuck. Between 2001 and 2006 the complex was
+                  briefly named the Bernard B. Kerik Complex, named after a
+                  police officer who pleaded guilty to two misdemeanors.
+                </p>
+                <p>
+                  In 2019, New York City announced it would close the Rikers
+                  Island complex and spread its incarcerated population across
+                  four smaller jails in Manhattan, Brooklyn, the Bronx, and
+                  Queens under the Borough-Based Jail Program. The city
+                  originally proposed the Manhattan jail at 80 Centre Street,
+                  then hastily shifted the site to 125 White Street. In October
+                  2020, the Department of Correction announced the complex would
+                  close that November. Demolition received final approval in
+                  April 2023, and seven murals were removed beforehand.
+                  Demolition of the existing complex was finished in summer
+                  2024.
+                </p>
+              </div>
+              <aside>
+                Egbert L. Viele and Ferd. Mayer &amp; Co. Topographical map of
+                the City of New York. Library of Congress, g3804n.ct002003.
+                Public domain.
+              </aside>
+            </div>
+            <div
+              class="land-detail tab-detail"
+              data-detail="prisonNew"
+              hidden=""
+              style="--detail-top: 363px"
+            >
+              <div>
+                <p>
+                  Contractor Tutor Perini disclosed the price and timeline for
+                  the $3.8 billion Manhattan jail in February. On January 22,
+                  2026, city officials told Chinatown residents that
+                  construction had recently begun and would take six years to
+                  complete. Designed by HOK, the new jail will consist of two
+                  connected volumes split at ground level by White Street, with
+                  a facade of glass and copper-colored panels. It will hold
+                  1,040 beds in roughly 1,000,000 square feet and rise about 295
+                  feet, plus an additional 40 feet for mechanical space. That
+                  bed count is 154 more than originally proposed. Public artwork
+                  that previously surrounded the Tombs is to be preserved and
+                  integrated into the site. The jail is slated for completion in
+                  2032.
+                </p>
+              </div>
+              <aside>
+                Egbert L. Viele and Ferd. Mayer &amp; Co. Topographical map of
+                the City of New York. Library of Congress, g3804n.ct002003.
+                Public domain.
+              </aside>
+            </div>
+          </div>
+        </section>
+      </section>
+      <section class="people">
+        <h2>People</h2>
+        <div class="bands">
+          <button
+            aria-expanded="false"
+            aria-label="Werpoes (-17C)"
+            class="band"
+            data-collapsed-label="Werpoes"
+            data-column="people"
+            data-land="people17"
+            data-title="Werpoes (-17C)"
+            style="--color: #0aca00; --height: 45px; --expanded-height: 707px"
+            type="button"
+          >
+            Werpoes
+          </button>
+          <div
+            class="land-detail tab-detail"
+            data-detail="people17"
+            hidden=""
+            style="--detail-top: 98px"
+          >
+            <div>
+              <p>
+                According to Bolton (1922), the name Werpoes appears in a 1651
+                Dutch land grant to Augustine Heermans, which described the land
+                called Werpoes as about 50 acres extending from the north side
+                of the Kolch Hoek, or Collect Pond. The word means “thicket,”
+                referring to the thorn and berry bushes that covered the
+                surrounding hills. Its inhabitants were the Manhates, a branch
+                of the Lenape. The New York State Museum records the site as a
+                Native American village with multiple shell middens, and the
+                extensive shell heaps suggest a long-lasting settlement. The
+                village was continuously occupied until the mid-17th century,
+                during the Dutch occupation.
+              </p>
+            </div>
+            <aside>
+              Egbert L. Viele and Ferd. Mayer &amp; Co. Topographical map of the
+              City of New York. Library of Congress, g3804n.ct002003. Public
+              domain.
+            </aside>
+          </div>
+          <button
+            aria-expanded="false"
+            aria-label="Sinking ground, arriving strangers (1820s–1840s)"
+            class="band"
+            data-collapsed-label="Sinking ground, arriving strangers"
+            data-column="people"
+            data-land="people1820"
+            data-title="Sinking ground, arriving strangers (1820s–1840s)"
+            style="--color: #15ff09; --height: 135px; --expanded-height: 707px"
+            type="button"
+          >
+            Sinking ground, arriving strangers
+          </button>
+          <div
+            class="land-detail tab-detail"
+            data-detail="people1820"
+            hidden=""
+            style="--detail-top: 122px"
+          >
+            <div>
+              <p>
+                When the filled pond began to sink in the 1820s, most middle-
+                and upper-class residents left, and poor immigrants, who began
+                arriving in the early 1820s, took their place. Immigration
+                peaked in the 1840s with large numbers of Irish Catholics
+                fleeing the Great Famine. Five Points was home to poor Irish
+                immigrants and free African Americans. Their coexistence,
+                despite many tensions, has been described as the first
+                large-scale instance of voluntary racial integration in American
+                history.
+              </p>
+              <p>[Complicated picture]</p>
+              <p>
+                Crowding and poor sanitation made Five Points a breeding ground
+                for disease. In June 1832, cholera broke out in the
+                neighborhood’s crowded dwellings and spread from there to the
+                rest of the city, and further epidemics followed in 1849 and
+                1866. In the Sixth Ward, one in four infants died before age
+                one, and one in three children died before age five. Decades
+                later, the same conditions persisted: Jacob Riis photographed
+                lodgers on Bayard Street in 1889, where a spot on the floor cost
+                five cents.
+              </p>
+              <p>[Culture: dance and the birth of tap]</p>
+              <p>
+                Five Points was also a place of nightlife and invention.
+                Almack’s, also known as Pete Williams’s Place, was a Black-owned
+                dance hall at 67 Orange Street (now Baxter Street) where Irish
+                reels met African American dance. Its star was William Henry
+                Lane, known as Master Juba. Lanne combined African American
+                vernacular dance with Irish jigs and clogging, and he is now
+                known as the father of tap dance. Dickens disliked most of
+                America, but he loved his visit to a Five Points dance hall. In
+                1848 Lane toured England with a white minstrel troupe, becoming
+                the first African American dancer to perform there.
+              </p>
+              <p>[Gangs and riots]</p>
+              <p>
+                Formed in 1825, the Forty Thieves are said to be New York’s
+                first known criminal street gang, made up mostly of Irish
+                immigrants and Irish Americans. Founded by Edward Coleman, they
+                met in a Centre Street grocery owned by Rosanna Peers, who
+                fenced stolen goods and sold liquor illegally. Members
+                reportedly had daily theft quotas, and the gang ran a junior
+                branch of young pickpockets and lookouts called the Little Forty
+                Thieves. Other early Irish gangs, including the Kerryonians,
+                Shirt Tails, and Chichesters, also formed in Five Points.
+              </p>
+              <p>
+                In 1834, a week of anti-abolition violence destroyed dozens of
+                African American homes and churches in Five Points and across
+                the city. The mob also sacked and looted St. Philip’s Episcopal
+                Church, a Black church at 122 Centre Street. That same year, a
+                violent election riot signaled that working-class voters were
+                determined to take political power into their own hands.
+              </p>
+              <p>
+                The most famous name, the Dead Rabbits, is said to have split
+                off from the Roach Guards, though some historians argue the two
+                were the same gang. The gangs were also tied to politics. The
+                Dead Rabbits, like other Irish immigrants in Five Points, both
+                supported and were supported by Tammany Hall. The Dead Rabbits
+                Riot of July 4-5, 1857, set the Dead Rabbits against the Bowery
+                Boys, a nativist, anti-Catholic, anti-Irish gang. It grew from a
+                small street fight into a citywide gang war, leaving 8 dead and
+                30 to 100 injured. At one point, fighting resumed near the
+                Tombs. Order was finally restored by the New York State Militia,
+                backed by city police. The Dead Rabbits even paid for a letter
+                in the New York Times insisting that its members were not
+                thieves and had not taken part in the riot.
+              </p>
+            </div>
+            <aside>
+              Egbert L. Viele and Ferd. Mayer &amp; Co. Topographical map of the
+              City of New York. Library of Congress, g3804n.ct002003. Public
+              domain.
+            </aside>
+          </div>
+          <button
+            aria-expanded="false"
+            aria-label="The Shift (1850–1880)"
+            class="band"
+            data-collapsed-label="The shift"
+            data-column="people"
+            data-land="people1850"
+            data-title="The Shift (1850–1880)"
+            style="--color: #a6ff96; --height: 159px; --expanded-height: 707px"
+            type="button"
+          >
+            The shift
+          </button>
+          <div
+            class="land-detail tab-detail"
+            data-detail="people1850"
+            hidden=""
+            style="--detail-top: 146px"
+          >
+            <div>
+              <p>
+                In 1855, the Sixth Ward held 25,562 people at 248 per acre, and
+                42 percent of them were Irish-born, against 27 percent across
+                Manhattan. By 1880 the ward had fallen to 20,201 people at about
+                196 per acre; the Irish-born share had halved to 21 percent,
+                while the Italian-born share had reached 13.5 percent, more than
+                thirteen times the Manhattan rate of 1 percent.
+              </p>
+              <p>[Reformers and missions]</p>
+              <p>
+                From the 1850s, religious reformers began organizing in earnest.
+                In May 1850, the Ladies’ Home Missionary Society opened the Five
+                Points Mission with Lewis M. Pease as its resident minister. The
+                society wanted Pease to preach and win converts, but he
+                concluded that this approach accomplished little in Five Points.
+                After he was dismissed, he founded the Five Points House of
+                Industry in 1854. The House of Industry offered work in sewing,
+                basketry, shoemaking, and farming. In 1860, after his Cooper
+                Union speech, Abraham Lincoln visited the House of Industry.
+                According to Anbinder, conditions had improved considerably by
+                then, yet Lincoln was still shocked by the poverty he witnessed.
+              </p>
+            </div>
+            <aside>
+              Egbert L. Viele and Ferd. Mayer &amp; Co. Topographical map of the
+              City of New York. Library of Congress, g3804n.ct002003. Public
+              domain.
+            </aside>
+          </div>
+          <button
+            aria-expanded="false"
+            aria-label="Made clear: from Irish to Italian and Chinese"
+            class="band"
+            data-collapsed-label="Made clear: from Irish to Italian and Chinese"
+            data-column="people"
+            data-land="people1880"
+            data-title="Made clear: from Irish to Italian and Chinese"
+            style="--color: #fff700; --height: 152px; --expanded-height: 707px"
+            type="button"
+          >
+            Made clear: from Irish to Italian and Chinese
+          </button>
+          <div
+            class="land-detail tab-detail"
+            data-detail="people1880"
+            hidden=""
+            style="--detail-top: 170px"
+          >
+            <div>
+              <p>
+                In 1882, Congress passed the Chinese Exclusion Act, the
+                country’s first race-based immigration policy, and the 1892
+                Geray Act extended it, requiring every Chinese resident to carry
+                a certificate of residence or face deportation. Because the
+                neighborhood was still mostly male, the law also kept women from
+                coming over and starting families. By 1910, the blocks around
+                Mott, Pell, and Doyers Streets held 5,282 people, a third of
+                them born in China. All around them, the old Five Points had
+                become Italian.
+              </p>
+              <p>
+                Despite these restrictions, the community built its own
+                institutions. In 1883, merchants founded the Chinese
+                Consolidated Benevolent Association, which acted as a kind of
+                local government. By the 1890s, Mott and Pell Streets were lined
+                with Chinese restaurants that became popular with non-Chinese
+                New Yorkers. The New York District Office of the Immigration and
+                Naturalization Service created more than 18,500 “Chinese
+                Exclusion” case files between about 1882 and 1960.
+              </p>
+            </div>
+            <aside>
+              Egbert L. Viele and Ferd. Mayer &amp; Co. Topographical map of the
+              City of New York. Library of Congress, g3804n.ct002003. Public
+              domain.
+            </aside>
+          </div>
+          <button
+            aria-expanded="false"
+            aria-label="Beyond canal (After 1965)"
+            class="band"
+            data-collapsed-label="20C"
+            data-column="people"
+            data-land="people1965"
+            data-title="Beyond canal (After 1965)"
+            style="--color: #afa900; --height: 317px; --expanded-height: 707px"
+            type="button"
+          >
+            Beyond canal
+          </button>
+          <div
+            class="land-detail tab-detail"
+            data-detail="people1965"
+            hidden=""
+            style="--detail-top: 194px"
+          >
+            <div>
+              <p>
+                The Exclusion Act was repealed on December 17, 1943, but
+                immigration from China remained capped at 105 people per year.
+                The Immigration and Nationality Act of 1965 raised the limit to
+                20,000 Chinese immigrants per year. New York City’s Chinese
+                population then grew by 73 percent in the 1960s, 111 percent in
+                the 1970s, and 79 percent in the 1980s, and Chinatown’s
+                large-scale expansion into surrounding neighborhoods came only
+                after 1965. By the late 1980s, the exodus from Hong Kong ahead
+                of its 1997 handover added further momentum to this growth. More
+                recent Fuzhounsese immigrants settled along East Broadway under
+                the Manhattan Bridge.
+              </p>
+            </div>
+            <aside>
+              Egbert L. Viele and Ferd. Mayer &amp; Co. Topographical map of the
+              City of New York. Library of Congress, g3804n.ct002003. Public
+              domain.
+            </aside>
+          </div>
+          <button
+            aria-expanded="false"
+            aria-label="Still here (Today)"
+            class="band light-text"
+            data-collapsed-label=""
+            data-column="people"
+            data-land="people21"
+            data-title="Still here (Today)"
+            style="--color: #6e6b00; --height: 19px; --expanded-height: 707px"
+            type="button"
+          ></button>
+          <div
+            class="land-detail tab-detail"
+            data-detail="people21"
+            hidden=""
+            style="--detail-top: 218px"
+          >
+            <div>
+              <p>
+                The land of the former Sixth Ward, home to 25,562 people in 1855
+                and 19,863 in 1910, held about 8,116 in 2020. According to the
+                2020 Census, Manhattan Community District 3, which includes
+                Chinatown, has about 163,000 residents: 34 percent White, 31
+                percent Asian, and 24 percent Latinx. Between 2010 and 2020,
+                more than 3,500 Asian residents left the three census tracts
+                that make up the core of Chinatown, and the area’s Asian share
+                fell from nearly 73 percent to about 63 percent. Over the same
+                period, Manhattan’s overall Asian population grew by 23 percent.
+                China is the most common birthplace among the district’s
+                foreign-born residents, accounting for 24,759 people in 2022. As
+                of 2024, 31.7 percent of district residents were born abroad,
+                and Chinese is the most common non-English language spoken at
+                home.
+              </p>
+            </div>
+            <aside>
+              Egbert L. Viele and Ferd. Mayer &amp; Co. Topographical map of the
+              City of New York. Library of Congress, g3804n.ct002003. Public
+              domain.
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

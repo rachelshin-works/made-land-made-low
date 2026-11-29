@@ -1,0 +1,240 @@
+[
+  {
+    "frame": 5,
+    "key": "-17C",
+    "sections": [
+      {
+        "title": "Werpoes (-17C)",
+        "text": "Before European settlement, the land north of the pond, recorded in a 1651 Dutch land grant as \"Werpoes\" (thicket), was a village of the Manhates, a Lenape group. Extensive shell middens indicate long-term occupation, which continued until the mid-17th century under Dutch rule."
+      }
+    ],
+    "color": "#0aca00",
+    "card": [
+      969,
+      190
+    ],
+    "light": false
+  },
+  {
+    "frame": 6,
+    "key": "collect_pond",
+    "sections": [
+      {
+        "title": "Collect Pond",
+        "text": "The site's defining feature was the Collect, a 48-acre glacial kettle pond. Industrial use by tanneries, breweries, and slaughterhouses contaminated it, and the city drained and filled it by 1813; inadequate fill and a high water table caused the ground to subside within a decade."
+      }
+    ],
+    "color": "#f70",
+    "card": [
+      339,
+      39
+    ],
+    "light": true
+  },
+  {
+    "frame": 7,
+    "key": "1820-1840",
+    "sections": [
+      {
+        "title": "1820–1840",
+        "text": "Subsidence prompted middle- and upper-class residents to leave, and the area was resettled by poor immigrants and free African Americans. Irish arrivals increased sharply with the Great Famine in the late 1840s."
+      }
+    ],
+    "color": "#0f0",
+    "card": [
+      468,
+      92
+    ],
+    "light": false
+  },
+  {
+    "frame": 8,
+    "key": "fivepoints",
+    "sections": [
+      {
+        "title": "Five Points",
+        "text": "The neighborhood took its name from the intersection of Anthony, Cross, and Orange Streets. For more than seven decades, it served as the archetype of the urban slum in American and European accounts."
+      }
+    ],
+    "color": "#ffab57",
+    "card": [
+      394,
+      215
+    ],
+    "light": false
+  },
+  {
+    "frame": 9,
+    "key": "buildings_1857",
+    "sections": [
+      {
+        "title": "1850 Residential Buildings",
+        "text": "Housing conditions are exemplified by the Old Brewery, a former brewery converted to a tenement after the Panic of 1837. An 1850 census recorded 221 residents in 35 apartments, an average of 6.3 persons per unit."
+      }
+    ],
+    "color": "#9000ff",
+    "card": [
+      322,
+      499
+    ],
+    "light": true
+  },
+  {
+    "frame": 10,
+    "key": "buildings_1894",
+    "sections": [
+      {
+        "title": "1880 Residential Buildings",
+        "text": "By the 1880s, existing tenements on Mott, Pell, and Doyers Streets were being remodeled with Chinese ornament. The Chinese Consolidated Benevolent Association building at 16 Mott Street is among the earliest examples."
+      }
+    ],
+    "color": "#d9a8ff",
+    "card": [
+      322,
+      499
+    ],
+    "light": false
+  },
+  {
+    "frame": 11,
+    "key": "1850-1880",
+    "sections": [
+      {
+        "title": "1850-1880",
+        "text": "These architectural changes reflect a demographic shift, as Italian and Chinese immigrants replaced the departing Irish. Estimates of the Chinese population in 1880 range from 200 to 1,100, well above census counts."
+      }
+    ],
+    "color": "#87ff89",
+    "card": [
+      651,
+      243
+    ],
+    "light": false
+  },
+  {
+    "frame": 12,
+    "key": "tomb-model",
+    "sections": [
+      {
+        "title": "The Tombs (1838–1902)",
+        "text": "In 1838 the city sited its principal jail, the Halls of Justice and House of Detention, on the unstable former pond bed. Known as \"The Tombs,\" the institution has occupied the site in successive buildings for nearly two centuries."
+      }
+    ],
+    "color": "#d5fffb",
+    "card": [
+      934,
+      385
+    ],
+    "light": false
+  },
+  {
+    "frame": 13,
+    "key": "chinatown",
+    "sections": [
+      {
+        "title": "Chinatown",
+        "text": "The name \"China town,\" which originated in California to describe Chinese labor settlements, was applied by the New York Times in 1880 to the Mott–Pell–Doyers triangle. The designation marks a shift from naming the area by its conditions to naming it by its residents."
+      }
+    ],
+    "color": "#ffe5cd",
+    "card": [
+      365,
+      277
+    ],
+    "light": false
+  },
+  {
+    "frame": 14,
+    "key": "1880-1910",
+    "sections": [
+      {
+        "title": "1880-1910",
+        "text": "The Chinese Exclusion Act of 1882 restricted new immigration and family formation, producing a \"bachelor society\" with sex ratios as high as 27 to 1. Within these constraints, residents developed their own institutions, including the CCBA, founded in 1883, and a commercial district of restaurants on Mott and Pell Streets."
+      }
+    ],
+    "color": "#fff700",
+    "card": [
+      704,
+      461
+    ],
+    "light": false
+  },
+  {
+    "frame": 15,
+    "key": "tomb-model",
+    "sections": [
+      {
+        "title": "City Prison",
+        "text": "In 1902 the original Tombs was demolished and replaced on the same block by an eight-story Châteauesque prison. It became the city's largest and busiest detention facility."
+      }
+    ],
+    "color": "#5eefe1",
+    "card": [
+      949,
+      411
+    ],
+    "light": false
+  },
+  {
+    "frame": 16,
+    "key": "-1965",
+    "sections": [
+      {
+        "title": "-1965",
+        "text": "The Immigration and Nationality Act of 1965 raised the annual quota for Chinese immigrants from 105 to 20,000. Subsequent migration, later including arrivals from Hong Kong and Fuzhou, drove Chinatown's large-scale expansion into adjacent neighborhoods."
+      }
+    ],
+    "color": "#cdc600",
+    "card": [
+      988,
+      81
+    ],
+    "light": false
+  },
+  {
+    "frame": 17,
+    "key": "tomb-model",
+    "sections": [
+      {
+        "title": "Manhattan Detention Complex",
+        "text": "Opened in 1941 across Centre Street, the high-rise was ranked the city's worst jail by 1969 and closed in 1974, after uprisings and a federal ruling that its conditions were unconstitutional. It reopened in 1983 as the South Tower of the Manhattan Detention Complex.",
+        "color": "#00cfba",
+        "ink": "#000"
+      },
+      {
+        "title": "Manhattan Detention Complex North Tower",
+        "text": "A North Tower was added across White Street in 1990. Under the 2019 plan to close Rikers Island, the complex closed in 2020 and was demolished by 2024.",
+        "color": "#008679",
+        "ink": "#fff"
+      },
+      {
+        "title": "New Chinatown Jail",
+        "text": "The replacement facility, a $3.8 billion, 1,040-bed tower of approximately 295 feet, is scheduled for completion in 2032. Residents were informed in January 2026 that construction had begun.",
+        "color": "#004c48",
+        "ink": "#fff"
+      }
+    ],
+    "color": "#00cfba",
+    "card": [
+      940,
+      81
+    ],
+    "light": false
+  },
+  {
+    "frame": 18,
+    "key": "21C",
+    "sections": [
+      {
+        "title": "Today",
+        "text": "Between 2010 and 2020, more than 3,500 Asian residents left Chinatown's three core census tracts, and the Asian share fell from about 73 to 63 percent. Across these periods, the site shows a recurring pattern: successive communities settled and were displaced, while carceral use of the land persisted."
+      }
+    ],
+    "color": "#6d6b00",
+    "card": [
+      681,
+      36
+    ],
+    "light": true
+  }
+]

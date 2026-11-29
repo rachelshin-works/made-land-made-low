@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-page="map">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Made land, Made Low</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.18.0/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="./main.css?v=mobile-fit2">
+  <script type="module" src="./main.js?v=mobile-fit2"></script>
+  <link rel="stylesheet" href="./page-transition.css?v=slide">
+  <script src="./page-transition.js"></script>
+<link rel="stylesheet" href="./edge-scrollbars.css?v=1">
+<script type="module" src="./edge-scrollbars.js?v=1"></script>
+</head>
+<body>
+  <main>
+    <section id="map" aria-label="Interactive map of Five Points, Manhattan"></section>
+    <p id="map-status" role="status" hidden></p>
+    <aside id="sidebar">
+      <h1><img class="desktop-title" src="./assets/made-land-made-low-title.svg" alt="made land, made low"><span class="mobile-title" role="img" aria-label="made land, made low"><img src="./assets/title-horizontal-land.svg" alt=""><img src="./assets/title-horizontal-low.svg" alt=""></span></h1>
+      <p>Tracing how New York filled in Collect Pond and then branded the sinking ground its lowest neighborhood, and how immigrants from Five Points to today's Chinatown built lives there that the label never captured.</p>
+      <section class="timeline" aria-label="Historical timeline from the eighteenth century to 2026">
+        <h2 class="land-label">Land</h2>
+        <h2 class="buildings-label">Buildings</h2>
+        <h2 class="people-label">People</h2>
+        <ol>
+          <li>18C</li><li>1811</li><li>1838</li><li>1857</li><li>1894</li><li>1902</li>
+          <li>1941</li><li>1960</li><li>1974</li><li>1983</li><li>2026</li>
+        </ol>
+        <div class="track land">
+          <button type="button" data-layer="collect_pond" aria-label="Collect Pond" aria-pressed="true" disabled></button>
+          <button type="button" data-layer="fivepoints" aria-label="Five Points" aria-pressed="true" disabled></button>
+          <button type="button" data-layer="chinatown" aria-label="Chinatown" aria-pressed="true" disabled></button>
+        </div>
+        <div class="track buildings-first">
+          <button type="button" data-layer="buildings_1857" aria-label="1857 buildings" aria-pressed="true" disabled></button>
+          <button type="button" data-layer="buildings_1894" aria-label="1894 buildings" aria-pressed="true" disabled></button>
+        </div>
+        <button type="button" class="track buildings-second" data-layer="tomb-model" aria-label="The Tombs 3D model" aria-pressed="true" disabled></button>
+        <div aria-hidden="true" class="track people"></div>
+        <img class="divider first" src="./img/timeline-divider.svg" alt="" width="1" height="656">
+        <img class="divider second" src="./img/timeline-divider.svg" alt="" width="1" height="656">
+      </section>
+    </aside>
+    <a id="next-page" href="./timeline.html" data-page-link aria-label="Open the historical timeline">›</a>
+  </main>
+  <script src="./sidebar-fit.js?v=center" type="module"></script>
+</body>
+</html>
